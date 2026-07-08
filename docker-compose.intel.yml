@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  misp:
+    image: coolacid/misp-docker:core-latest
+    container_name: siem_misp
+    ports:
+      - "8443:443"
+    environment:
+      - MYSQL_HOST=misp_db
+      - MYSQL_LOGIN=misp
+      - MYSQL_PASSWORD=misp_password
+      - MYSQL_DATABASE=misp
+    depends_on:
+      - misp_db
+    networks:
+      - siem_network
+
+  misp_db:
+    image: mysql:5.7
+    container_name: siem_misp_db
+    environment:
+      - MYSQL_DATABASE=misp
+      - MYSQL_USER=misp
+      - MYSQL_PASSWORD=misp_password
+      - MYSQL_ROOT_PASSWORD=misp_root
+    volumes:
+      - misp_db_data:/var/lib/mysql
+    networks:
+      - siem_network
+
+volumes:
+  misp_db_data:
+
+networks:
+  siem_network:
+    external: true

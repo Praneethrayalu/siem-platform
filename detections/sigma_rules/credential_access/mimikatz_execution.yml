@@ -1,0 +1,21 @@
+title: Mimikatz Execution
+id: c1b0b5c1-9685-4bc9-86ba-bd186591295b
+status: test
+description: Detects the execution of Mimikatz via command line arguments or original file name.
+author: SIEM Platform
+date: 2026-06-21
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_cmd:
+        CommandLine|contains: 'mimikatz'
+    selection_img:
+        OriginalFileName: 'mimikatz.exe'
+    condition: selection_cmd or selection_img
+falsepositives:
+    - Security tools testing
+level: critical
+tags:
+    - attack.credential_access
+    - attack.t1003

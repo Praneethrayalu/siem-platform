@@ -1,0 +1,13 @@
+name: siem-platform-full
+
+include:
+  - docker-compose.core.yml
+  - docker-compose.streaming.yml
+  - docker-compose.ml.yml
+  - docker-compose.intel.yml
+  - docker-compose.observability.yml
+
+networks:
+  siem_network:
+    name: siem_network
+    driver: bridge

@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  ml_engine:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ml
+    container_name: siem_ml_engine
+    environment:
+      - KAFKA_BROKER_URL=kafka:29092
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - kafka
+      - redis
+    networks:
+      - siem_network
+
+networks:
+  siem_network:
+    external: true
